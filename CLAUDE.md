@@ -65,4 +65,4 @@ Craft Agents 只做选择性参考（会话导航、工具步骤、审批卡片�
 
 ## 发布
 
-`.github/workflows/release.yml`：手动触发时只构建并上传产物。推送 `v*` 标签时，先校验标签与 `package.json` 中的 `version` 一致，两端都成功后才创建 Release 草稿，不会自动公开发布。目前 Windows 包没有签名，macOS 包只是临时签名、未公证。
+`.github/workflows/release.yml`：手动触发时只构建并上传产物。推送标签时，先校验标签格式（只允许 `v1.2.3`、`v1.2.3-rc.N`、`v1.2.3-dev.N`）以及标签与 `package.json` 中的 `version` 一致，两端都构建成功后：`-dev` 不发布；`-rc` 直接公开为预发布；不带后缀的公开为正式版。更新内容由两个版本之间的提交说明生成（正式版对比上一个正式版，rc 对比上一个 rc 或正式版），所以提交说明要写成能直接给用户看的内容。目前 Windows 包没有签名，macOS 包只是临时签名、未公证。

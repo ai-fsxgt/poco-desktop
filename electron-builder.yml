@@ -5,8 +5,10 @@ directories:
   buildResources: build
 files:
   - out/**/*
+  - resources/**/*
 mac:
   target: dmg
+  icon: build/icon-mac.png
   identity: "-"
   notarize: false
   category: public.app-category.productivity

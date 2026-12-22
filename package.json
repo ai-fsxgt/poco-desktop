@@ -12,7 +12,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "install-electron --no && electron-vite dev",
+    "dev": "install-electron --no && electron-vite dev --watch",
     "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
     "build": "pnpm typecheck && electron-vite build",
     "build:mac": "pnpm build && electron-builder --mac --arm64 --publish never",

@@ -1,0 +1,40 @@
+{
+  "name": "poco-desktop",
+  "productName": "Poco Desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Poco Desktop 办公助手",
+  "author": "ai-fsxgt",
+  "license": "MIT",
+  "main": "./out/main/index.js",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "install-electron --no && electron-vite dev",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "build": "pnpm typecheck && electron-vite build",
+    "build:mac": "pnpm build && electron-builder --mac --arm64 --publish never",
+    "build:win": "pnpm build && electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "electron-vite": "6.0.0",
+    "radix-ui": "1.9.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "3.7.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}

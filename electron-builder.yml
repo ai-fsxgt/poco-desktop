@@ -1,0 +1,19 @@
+appId: io.github.ai-fsxgt.poco-desktop
+productName: Poco Desktop
+directories:
+  output: dist
+  buildResources: build
+files:
+  - out/**/*
+mac:
+  target: dmg
+  identity: "-"
+  notarize: false
+  category: public.app-category.productivity
+  artifactName: Poco-Desktop-${version}-mac-${arch}.${ext}
+win:
+  target: nsis
+  artifactName: Poco-Desktop-${version}-win-${arch}.${ext}
+nsis:
+  oneClick: true
+  perMachine: false
